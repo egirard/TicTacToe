@@ -1,0 +1,10 @@
+{
+  "name": "tictactoe",
+  "private": true,
+  "type": "module",
+  "description": "Multiplayer tic-tac-toe in the browser, using Lobby for sign-in, rooms and peer-to-peer play.",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8765"
+  }
+}

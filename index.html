@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tic-Tac-Toe</title>
+    <meta
+      name="description"
+      content="Multiplayer tic-tac-toe played peer-to-peer through Lobby rooms."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M11 3v26M21 3v26M3 11h26M3 21h26%27 stroke=%27%232f6fed%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Tic-Tac-Toe</h1>
+      <div id="user-box" class="user-box hidden">
+        <span id="user-badge"></span>
+        <button id="logout-btn" class="link" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <p id="error-banner" class="error hidden" role="alert"></p>
+
+      <!-- Sign-in -->
+      <section id="auth-view" class="card hidden">
+        <h2>Play a friend online</h2>
+        <p id="invite-banner" class="notice hidden"></p>
+        <p>
+          Sign in with your Lobby account (or as a guest) to create a room or
+          join one.
+        </p>
+        <button id="login-btn" class="primary" type="button">
+          Sign in with Lobby
+        </button>
+      </section>
+
+      <!-- Room list -->
+      <section id="lobby-view" class="hidden">
+        <div class="card">
+          <h2>Create a room</h2>
+          <form id="create-room-form" class="row">
+            <input
+              id="room-name"
+              type="text"
+              maxlength="60"
+              placeholder="Room name"
+              aria-label="Room name"
+              required
+            />
+            <select id="room-visibility" aria-label="Who can find this room">
+              <option value="public">Public</option>
+              <option value="private">Private (code only)</option>
+            </select>
+            <button class="primary" type="submit">Create</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Join by code</h2>
+          <form id="join-code-form" class="row">
+            <input
+              id="join-code-input"
+              type="text"
+              placeholder="Room code"
+              aria-label="Room code"
+              autocapitalize="characters"
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Join</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="row spread">
+            <h2>Public rooms</h2>
+            <button id="refresh-rooms-btn" type="button">Refresh</button>
+          </div>
+          <ul id="room-list" class="room-list"></ul>
+        </div>
+      </section>
+
+      <!-- Game -->
+      <section id="game-view" class="hidden">
+        <div class="card">
+          <div class="row spread">
+            <h2 id="room-title"></h2>
+            <button id="leave-btn" type="button">Leave room</button>
+          </div>
+          <p class="muted">
+            <span id="room-code"></span>
+            <button id="copy-invite-btn" class="link" type="button">
+              Copy invite link
+            </button>
+          </p>
+
+          <div class="players">
+            <div id="player-X" class="player">
+              <span class="mark x">X</span>
+              <span class="name"></span>
+              <span class="score"></span>
+            </div>
+            <div class="draws">Draws <span id="score-draws">0</span></div>
+            <div id="player-O" class="player">
+              <span class="mark o">O</span>
+              <span class="name"></span>
+              <span class="score"></span>
+            </div>
+          </div>
+
+          <p id="connection-banner" class="warning hidden" role="status"></p>
+          <p id="disconnect-banner" class="warning hidden" role="status"></p>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+
+          <div id="board" class="board" role="grid" aria-label="Board"></div>
+
+          <div class="row center">
+            <button id="rematch-btn" class="primary hidden" type="button">
+              Rematch
+            </button>
+          </div>
+          <p id="spectators" class="muted"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Rooms and peer-to-peer play by
+      <a href="https://github.com/flackr/lobby">Lobby</a>.
+      <a href="https://github.com/egirard/TicTacToe">Source</a>.
+    </footer>
+
+    <script src="https://lobby.serializer.ca/lobby.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
