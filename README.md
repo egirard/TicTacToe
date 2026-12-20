@@ -1,5 +1,8 @@
 # Tic-Tac-Toe
 
+This is a simple demo of a game built to demonstrate the 
+[Lobby](https://github.com/flackr/lobby) communication library.  
+
 Multiplayer tic-tac-toe in the browser. Sign-in, rooms and all communication
 between players go through [Lobby](https://github.com/flackr/lobby); this repo
 has no backend of its own.
